@@ -1,0 +1,27 @@
+<odoo>
+    <record id="view_wn_import_orders_wizard_form" model="ir.ui.view">
+        <field name="name">wn.import.orders.wizard.form</field>
+        <field name="model">wn.import.orders.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Live Orders">
+                <group>
+                    <field name="filename"/>
+                    <field name="upload_file" filename="filename"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wn_import_orders" model="ir.actions.act_window">
+        <field name="name">Import Orders</field>
+        <field name="res_model">wn.import.orders.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_wn_import_orders" name="Import Orders" parent="menu_wn_live_root" action="action_wn_import_orders" sequence="5"/>
+</odoo>

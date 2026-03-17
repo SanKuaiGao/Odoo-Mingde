@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wn_live_order_user,wn.live.order user,model_wn_live_order,wn_live_erp.group_wn_live_erp_user,1,1,1,0
+access_wn_live_order_manager,wn.live.order manager,model_wn_live_order,wn_live_erp.group_wn_live_erp_manager,1,1,1,1
+access_wn_warehouse_user,wn.warehouse user,model_wn_warehouse,wn_live_erp.group_wn_live_erp_user,1,0,0,0
+access_wn_warehouse_manager,wn.warehouse manager,model_wn_warehouse,wn_live_erp.group_wn_live_erp_manager,1,1,1,1
+access_wn_profit_report_user,wn.profit.report user,model_wn_profit_report,wn_live_erp.group_wn_live_erp_user,1,0,0,0
+access_wn_import_orders_wizard,wn.import.orders.wizard,model_wn_import_orders_wizard,wn_live_erp.group_wn_live_erp_user,1,1,1,1

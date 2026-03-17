@@ -1,0 +1,12 @@
+<odoo>
+    <record id="ir_cron_wn_live_refresh_tracking" model="ir.cron">
+        <field name="name">Refresh live order tracking</field>
+        <field name="model_id" ref="model_wn_live_order"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_refresh_tracking()</field>
+        <field name="interval_number">30</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

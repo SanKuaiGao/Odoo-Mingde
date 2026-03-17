@@ -1,0 +1,11 @@
+<odoo>
+    <record id="action_report_packing_slip" model="ir.actions.report">
+        <field name="name">Packing Slip</field>
+        <field name="model">wn.live.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">wn_live_erp.report_packing_slip_document</field>
+        <field name="report_file">wn_live_erp.report_packing_slip_document</field>
+        <field name="binding_model_id" ref="model_wn_live_order"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

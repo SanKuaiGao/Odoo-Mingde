@@ -1,0 +1,52 @@
+<odoo>
+    <record id="view_wn_profit_report_tree" model="ir.ui.view">
+        <field name="name">wn.profit.report.tree</field>
+        <field name="model">wn.profit.report</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="period_date"/>
+                <field name="warehouse_id"/>
+                <field name="order_count"/>
+                <field name="total_cost"/>
+                <field name="total_sales"/>
+                <field name="total_profit"/>
+                <field name="avg_margin"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_wn_profit_report_pivot" model="ir.ui.view">
+        <field name="name">wn.profit.report.pivot</field>
+        <field name="model">wn.profit.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Profit Analysis">
+                <field name="period_date" type="row" interval="day"/>
+                <field name="warehouse_id" type="col"/>
+                <field name="order_count" type="measure"/>
+                <field name="total_cost" type="measure"/>
+                <field name="total_sales" type="measure"/>
+                <field name="total_profit" type="measure"/>
+                <field name="avg_margin" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_wn_profit_report_graph" model="ir.ui.view">
+        <field name="name">wn.profit.report.graph</field>
+        <field name="model">wn.profit.report</field>
+        <field name="arch" type="xml">
+            <graph string="Profit Trend" type="bar">
+                <field name="period_date"/>
+                <field name="total_profit" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_wn_profit_report" model="ir.actions.act_window">
+        <field name="name">Profit Reporting</field>
+        <field name="res_model">wn.profit.report</field>
+        <field name="view_mode">tree,pivot,graph</field>
+    </record>
+
+    <menuitem id="menu_wn_reports" name="Reports" parent="menu_wn_live_root" action="action_wn_profit_report" sequence="30"/>
+</odoo>

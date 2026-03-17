@@ -1,0 +1,49 @@
+<odoo>
+    <record id="view_wn_warehouse_tree" model="ir.ui.view">
+        <field name="name">wn.warehouse.tree</field>
+        <field name="model">wn.warehouse</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="supplier_id"/>
+                <field name="order_count"/>
+                <field name="total_cost"/>
+                <field name="total_profit"/>
+                <field name="avg_cost"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_wn_warehouse_form" model="ir.ui.view">
+        <field name="name">wn.warehouse.form</field>
+        <field name="model">wn.warehouse</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="supplier_id"/>
+                        <field name="active"/>
+                        <field name="notes"/>
+                    </group>
+                    <group string="Metrics">
+                        <field name="order_count" readonly="1"/>
+                        <field name="total_cost" readonly="1"/>
+                        <field name="total_profit" readonly="1"/>
+                        <field name="avg_cost" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wn_warehouse" model="ir.actions.act_window">
+        <field name="name">Warehouses</field>
+        <field name="res_model">wn.warehouse</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_wn_warehouses" name="Warehouses" parent="menu_wn_live_root" action="action_wn_warehouse" sequence="20"/>
+</odoo>

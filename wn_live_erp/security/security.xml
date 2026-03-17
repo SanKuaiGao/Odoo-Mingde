@@ -1,0 +1,11 @@
+<odoo>
+    <record id="group_wn_live_erp_user" model="res.groups">
+        <field name="name">Whatnot ERP User</field>
+        <field name="category_id" ref="base.module_category_sales_management"/>
+    </record>
+    <record id="group_wn_live_erp_manager" model="res.groups">
+        <field name="name">Whatnot ERP Manager</field>
+        <field name="category_id" ref="base.module_category_sales_management"/>
+        <field name="implied_ids" eval="[(4, ref('group_wn_live_erp_user'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,42 @@
+<odoo>
+    <template id="report_packing_slip_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Packing Slip</h2>
+                        <p><strong>Order:</strong> <span t-field="o.name"/></p>
+                        <p><strong>Date:</strong> <span t-field="o.order_date"/></p>
+                        <p><strong>Buyer ID:</strong> <span t-field="o.buyer_id"/></p>
+                        <p><strong>Buyer Name:</strong> <span t-field="o.buyer_name"/></p>
+                        <p><strong>Ship To:</strong><br/>
+                            <span t-field="o.street"/><br/>
+                            <span t-field="o.street2"/><br/>
+                            <span t-field="o.city"/>, <span t-field="o.state"/> <span t-field="o.zip"/>
+                        </p>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>SKU</th>
+                                    <th>Size</th>
+                                    <th>Qty</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="o.item_name"/></td>
+                                    <td><span t-field="o.sku"/></td>
+                                    <td><span t-field="o.size"/></td>
+                                    <td><span t-field="o.quantity"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p><strong>Tracking:</strong> <span t-field="o.tracking_number"/></p>
+                        <p><strong>Warehouse:</strong> <span t-field="o.warehouse_id"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
